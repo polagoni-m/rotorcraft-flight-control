@@ -1,0 +1,98 @@
+{
+  "source": {
+    "citation": "Heffley, R. K., Jewell, W. F., Lehman, J. M., and Van Winkle, R. A., \"A Compilation and Analysis of Helicopter Handling Qualities Data. Volume One: Data Compilation\", NASA CR-3144, 1979.",
+    "ntrs_id": "19800002851",
+    "url": "https://ntrs.nasa.gov/citations/19800002851",
+    "tables_used": [
+      "Table V-1 UH-1H descriptive data (report p. 214)",
+      "Figure V-2b cockpit controller travel (report p. 217)",
+      "Figure V-3b moments of inertia, nominal weight (report p. 218)",
+      "Table V-3 stability and control derivatives, SI units, cases 122 and 126 (report pp. 221-222)",
+      "Table V-5 transfer function factors, cases 122 and 126 bar off, denominators (report pp. 266, 283)"
+    ],
+    "notes": "Numbers transcribed by hand from the scanned report. Body-fixed FRL axes. L' and N' are primed (inertia-coupled) derivatives. Control derivatives are per cm of cockpit control travel. Stabilizer bar OFF (bare airframe)."
+  },
+  "vehicle": {
+    "name": "UH-1H (single main rotor, two-blade teetering), 3629 kg, mid cg FS 137",
+    "mass_kg": 3629.0,
+    "Ixx_kgm2": 3966.0,
+    "Iyy_kgm2": 14684.0,
+    "Izz_kgm2": 12541.0,
+    "Ixz_kgm2": 1695.0,
+    "rotor_radius_m": 7.32,
+    "rotor_chord_m": 0.533,
+    "rotor_blades": 2,
+    "rotor_twist_deg": -10.9,
+    "rotor_rpm": 324.0,
+    "shaft_tilt_fwd_deg": 5.0,
+    "hub_FS_in": 133.5,
+    "hub_WL_in": 136.5,
+    "cg_FS_in": 137.0,
+    "cg_WL_in": 57.5,
+    "tail_rotor_radius_m": 2.59,
+    "tail_rotor_FS_in": 479.4,
+    "tail_rotor_WL_in": 137.6,
+    "control_full_travel_cm": {"DC": 27.2, "DB": 33.0, "DA": 33.0, "DP": 16.5}
+  },
+  "columns_state": ["U", "W", "Q", "V", "P", "R"],
+  "columns_control": ["DC", "DB", "DA", "DP"],
+  "rows": ["X", "Z", "M", "Y", "L'", "N'"],
+  "cases": {
+    "hover": {
+      "case": 122,
+      "label": "Case 122, 1 kt level flight at sea level, 3629 kg, mid cg",
+      "trim": {"PHI_deg": -1.07, "THETA_deg": 4.04, "PSI_deg": 0.0, "ALPHA_deg": 4.04, "BETA_deg": -0.08,
+               "GAMMA_deg": 0.0, "THETA_MR_deg": 14.51, "B1S_deg": -0.90, "A1S_deg": -1.60, "THETA_TR_deg": 6.44,
+               "XDOT_mps": 0.51, "ZDOT_mps": 0.0, "U0_mps": 0.51, "V0_mps": -0.0, "W0_mps": 0.04, "VT0_mps": 0.51},
+      "stability": [
+        [-0.0034,  0.0250,  0.1767, -0.0077, -0.4225, -0.0777],
+        [-0.0991, -0.3850,  0.0888, -0.0982, -0.1209,  0.6745],
+        [ 0.0062, -0.0124, -0.1900,  0.0044,  0.2342,  0.0385],
+        [ 0.0150, -0.0040, -0.4071, -0.0451, -0.2670,  0.2678],
+        [ 0.0253, -0.0162, -0.8779, -0.0417, -0.5720,  0.1391],
+        [-0.0054, -0.0206, -0.0597,  0.0687, -0.3176, -0.7094]
+      ],
+      "control": [
+        [ 0.0817,  0.1249, -0.0009, -0.0007],
+        [-1.1729,  0.0386,  0.0036,  0.0084],
+        [-0.0013, -0.0666,  0.0004,  0.0062],
+        [-0.0348,  0.0017,  0.1061,  0.1959],
+        [-0.0443,  0.0033,  0.2217,  0.1666],
+        [ 0.1718, -0.0004,  0.0326, -0.4712]
+      ],
+      "published_denominator": {
+        "text": "(0) (.467) (.944) [-.371;.462] [-.152;.551] [.796;.631] <.0114>",
+        "real_roots_inv_s": [0.0, 0.467, 0.944],
+        "quadratics_zeta_omega": [[-0.371, 0.462], [-0.152, 0.551], [0.796, 0.631]]
+      }
+    },
+    "fwd60": {
+      "case": 126,
+      "label": "Case 126, 60 kt level flight at sea level, 3629 kg, mid cg",
+      "trim": {"PHI_deg": -0.65, "THETA_deg": 3.91, "PSI_deg": 0.0, "ALPHA_deg": 3.91, "BETA_deg": -0.04,
+               "GAMMA_deg": 0.0, "THETA_MR_deg": 12.58, "B1S_deg": 1.72, "A1S_deg": -1.50, "THETA_TR_deg": 2.10,
+               "XDOT_mps": 30.87, "ZDOT_mps": 0.0, "U0_mps": 30.79, "V0_mps": -0.02, "W0_mps": 2.10, "VT0_mps": 30.87},
+      "stability": [
+        [-0.0244,  0.0665,  0.4981,  0.0022, -0.3545, -0.0829],
+        [ 0.0123, -0.8757, -0.4929, -0.0235, -0.5291,  0.5848],
+        [ 0.0106, -0.0088, -0.5230,  0.0030,  0.2043,  0.0131],
+        [ 0.0010, -0.0056, -0.3787, -0.1248, -0.5765,  0.4629],
+        [-0.0027, -0.0200, -0.7735, -0.0524, -1.1266,  0.2915],
+        [-0.0093, -0.0490, -0.0281,  0.1099, -0.1946, -1.2827]
+      ],
+      "control": [
+        [ 0.0970,  0.1003, -0.0018, -0.0067],
+        [-1.3829,  0.3382, -0.0012, -0.0046],
+        [ 0.0049, -0.0686,  0.0007, -0.0054],
+        [-0.0096,  0.0060,  0.1051,  0.2338],
+        [-0.0064,  0.0158,  0.2194,  0.1992],
+        [ 0.0826,  0.0226,  0.0311, -0.5625]
+      ],
+      "published_denominator": {
+        "text": "(0) (.0626) (1.47) [-.00588;.283] [.644;.916] [.331;1.89] <.0222>",
+        "real_roots_inv_s": [0.0, 0.0626, 1.47],
+        "quadratics_zeta_omega": [[-0.00588, 0.283], [0.644, 0.916], [0.331, 1.89]]
+      }
+    }
+  }
+}
