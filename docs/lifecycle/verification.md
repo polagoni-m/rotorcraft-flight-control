@@ -4,7 +4,7 @@
 
 | Level | Where | Drives | Verifies | Count |
 |---|---|---|---|---|
-| Unit (requirements-based) | `fcs/test/*.c`, `make test` | internal functions and `fcs_step()` | LLR-001..043 | 45 tests, 238 checks |
+| Unit (requirements-based) | `fcs/test/*.c`, `make test` | internal functions and `fcs_step()` | LLR-001..043 | 47 tests, 248 checks |
 | Software-in-the-loop | `tests/test_hlr_system.py` | `build/libfcs.so` via ctypes, open loop and short closed-loop runs | HLRs | see trace matrix |
 | FCS lab (closed loop) | `tests/test_hlr_results.py` on `results/*.json` from `scripts/run_all.py` | the compiled FCS against the nonlinear 6-DOF model with actuators, rotor delay, sensor noise/bias/delay, turbulence and fault injection | HLRs and system requirements | see trace matrix |
 | Analysis | `rfc/analysis.py`, `rfc/sysid.py` | linear model of the full loop; sweep identification on the nonlinear simulation | HLR-018, HLR-019 | margins, bandwidth, phase delay |
@@ -21,6 +21,8 @@ the middle of its range.
 Robustness (tagged `@kind robustness`):
 
 * lane hardover, drift, freeze, invalid flag and NaN/Inf on each sensor group;
+* monitor thresholds at the boundary (difference exactly equal to the
+  threshold is not a miscompare, the next float above it is), triplex and duplex;
 * second failure (downmode) and duplex miscompare (auto-disengage);
 * loss of navigation (downmode HOVER -> ACAH);
 * BIT failure and power-up with failed lanes;

@@ -260,6 +260,48 @@ static void t_heading_wrap_vote(void)
     CHECK(fabsf(fabsf(v[5]) - 3.1416f) < 0.02f);
 }
 
+/* Threshold boundary: a difference equal to the threshold is not a
+ * miscompare ("more than"); the next float above it is. */
+/* @verifies LLR-006 @kind robustness */
+static void t_triplex_threshold_boundary(void)
+{
+    fcs_monitor_t m;
+    float l[FCS_NLANE][FCS_MAXSIG];
+    float v[FCS_MAXSIG] = { 0 };
+    const uint8_t valid[3] = { 1u, 1u, 1u };
+    fcs_monitor_init(&m);
+    fill(l, 0.0f);
+    l[2][3] = THR[3];                   /* |lane - vote| == threshold */
+    vote(&m, l, valid, NOANG, v, (int)FCS_PERSIST_FRAMES + 2);
+    CHECK(m.miscount[2] == 0u);
+    CHECK(m.isolated[2] == 0u);
+    CHECK(m.nused == 3u);
+    l[2][3] = nextafterf(THR[3], 1.0f); /* just above the threshold */
+    vote(&m, l, valid, NOANG, v, (int)FCS_PERSIST_FRAMES);
+    CHECK(m.isolated[2] == 1u);
+    CHECK(m.nused == 2u);
+}
+
+/* @verifies LLR-008 @kind robustness */
+static void t_duplex_threshold_boundary(void)
+{
+    fcs_monitor_t m;
+    float l[FCS_NLANE][FCS_MAXSIG];
+    float v[FCS_MAXSIG] = { 0 };
+    const uint8_t valid[3] = { 0u, 1u, 1u };
+    fcs_monitor_init(&m);
+    fill(l, 0.0f);
+    l[2][0] = THR[0];                   /* lane difference == threshold */
+    vote(&m, l, valid, NOANG, v, (int)FCS_PERSIST_FRAMES + 2);
+    CHECK(m.dualcount == 0u);
+    CHECK(m.dual_miscompare == 0u);
+    CHECK(m.failed == 0u);
+    CHECK(m.nused == 2u);
+    l[2][0] = nextafterf(THR[0], 1.0f); /* just above the threshold */
+    vote(&m, l, valid, NOANG, v, (int)FCS_PERSIST_FRAMES);
+    CHECK(m.failed == 1u);
+}
+
 const test_case_t VOTER_TESTS[] = {
     { "T-VOT-01 mid-value select", t_mid3 },
     { "T-VOT-02 finite check", t_finite },
@@ -273,5 +315,7 @@ const test_case_t VOTER_TESTS[] = {
     { "T-VOT-10 NaN lane", t_nan_lane },
     { "T-VOT-11 duplex miscompare", t_duplex_miscompare },
     { "T-VOT-12 heading vote across +/-pi", t_heading_wrap_vote },
+    { "T-VOT-13 triplex miscompare at the threshold", t_triplex_threshold_boundary },
+    { "T-VOT-14 duplex miscompare at the threshold", t_duplex_threshold_boundary },
     { NULL, NULL }
 };
