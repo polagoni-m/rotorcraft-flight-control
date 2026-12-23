@@ -110,7 +110,6 @@ def main() -> int:
         raise SystemExit("give --pilot or set SYSML_PILOT")
     jar, lib = find_pilot(a.pilot)
     text = Path(a.model).read_text(encoding="utf-8")
-    t0 = time.time()
     log = run_pilot(jar, lib, text, a.timeout)
     errors = [ln.strip() for ln in log.splitlines() if "ERROR" in ln]
     warnings = [ln.strip() for ln in log.splitlines() if "WARNING" in ln]
@@ -134,7 +133,6 @@ def main() -> int:
         "sys_requirements_missing": missing,
         "unknown_ids": unknown,
         "verification_cases": len(sm["verification_tests"]),
-        "seconds": round(time.time() - t0, 1),
     }
     if Path(a.model).resolve() == MODEL.resolve():
         (ROOT / "results").mkdir(exist_ok=True)

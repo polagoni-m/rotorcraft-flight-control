@@ -26,6 +26,9 @@ jobs:
       - name: Python packages
         run: pip install -r requirements.txt
 
+      - name: Keep the committed results for comparison
+        run: mkdir -p "$RUNNER_TEMP/results_committed" && cp results/*.json "$RUNNER_TEMP/results_committed/"
+
       - name: Build and unit tests (gcc, -Werror)
         run: make lib test
 
@@ -47,8 +50,10 @@ jobs:
       - name: Requirement tests, README numbers, gates
         run: python -m pytest -q
 
-      - name: Results unchanged by the rebuild
-        run: git diff --stat -- results/*.json docs/trace_matrix.md
+      - name: Regenerated results equal the committed results (rel. tol. 1e-6)
+        run: |
+          python scripts/compare_results.py "$RUNNER_TEMP/results_committed"
+          git diff --exit-code -- docs/trace_matrix.md
 
       - uses: actions/upload-artifact@v4
         if: always()
