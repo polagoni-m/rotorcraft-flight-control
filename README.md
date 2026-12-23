@@ -175,6 +175,15 @@ CI (`.github/workflows/ci.yml`, ubuntu-24.04) runs the full sequence.
 
 More in `docs/DESIGN_NOTES.md` (equations, sources of every number, limits).
 
+## Next steps
+
+* Command prefilter on the outer-loop attitude and vertical-rate commands
+  (open problem report PR-11), with the analytic loops updated to match.
+* More UH-1H flight conditions from the same NASA report for a denser gain
+  schedule and an accelerating-transition test through the schedule.
+* Run `fcs/` on a Cortex-M target in an emulator (Renode or QEMU) and measure
+  the execution time per frame.
+
 ## Data source and licences
 
 Vehicle data: Heffley, R. K., Jewell, W. F., Lehman, J. M., and Van Winkle,
