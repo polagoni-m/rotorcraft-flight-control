@@ -90,6 +90,6 @@ performed here; it is not a safety assessment.
   independence of verification.
 * No system safety assessment (ARP4761) or system development process
   (ARP4754A) is performed; the system requirements are project targets.
-* The target is a PC simulation; there is no target hardware, no timing or
-  stack analysis on an embedded processor, and no hardware/software
-  integration.
+* The target is a PC simulation; there is no embedded target, no in-the-loop
+  rig, no timing or stack analysis on an embedded processor, and no
+  integration with a flight computer.

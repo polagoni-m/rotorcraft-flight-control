@@ -1,6 +1,6 @@
 """Linear (continuous-time) model of the closed loop: vehicle + actuators +
 delays + sensor filters + control law.  It mirrors the C implementation in
-fcs/src/control_law.c term by term (the C code is the discrete version).
+fcs/src/fcs_law.c term by term (the C code is the discrete version).
 
 The control law is an explicit model-following structure:
 

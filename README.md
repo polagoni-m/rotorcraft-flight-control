@@ -17,7 +17,7 @@ and Dryden turbulence, and frequency-sweep system identification.
 All numbers below are computed by `scripts/run_all.py` and `make coverage`,
 stored in `results/*.json`, and checked against this README by
 `tests/test_readme_numbers.py`. The stability and handling-qualities metrics
-are computed on the simulation model; they are not a certification finding.
+are computed on the simulation model; they are not an approval finding.
 
 **Stability margins** (loop broken at each actuator input, all other loops
 closed; actuators, 65 ms equivalent rotor/compute/hold delay, sensor delays
@@ -36,14 +36,17 @@ and gyro filters included)
 
 | | Hover | 60 kt |
 |---|---|---|
-| Roll attitude bandwidth | 4.23 rad/s | 4.17 rad/s |
-| Pitch attitude bandwidth | 4.05 rad/s | 4.08 rad/s |
+| Roll attitude bandwidth, conservative (lesser of gain and phase bandwidth) | 4.23 rad/s | 4.17 rad/s |
+| Roll attitude phase bandwidth (the ADS-33E definition for attitude command) | 4.74 rad/s | 4.77 rad/s |
+| Pitch attitude bandwidth, conservative | 4.05 rad/s | 4.08 rad/s |
+| Pitch attitude phase bandwidth | 4.26 rad/s | 4.30 rad/s |
 | Roll / pitch phase delay | 0.107 s / 0.108 s | 0.107 s / 0.108 s |
 | Roll bandwidth / phase delay from sweep identification | 4.37 rad/s / 0.103 s | |
 | Roll disturbance-rejection bandwidth | 2.14 rad/s | |
 
-Gyro filtering: the 2/rev (10.8 Hz) notch plus 20 Hz low-pass attenuate
-rotor vibration by -21.1 dB and cost 4.1 deg of roll phase margin.
+Gyro filtering: the 2/rev (10.8 Hz) notch plus the 20 Hz low-pass attenuate
+rotor vibration on the rate gyros by 21.1 dB (the notch alone by 20.0 dB)
+and together cost 4.1 deg of roll phase margin.
 
 **Redundancy management and failure transients** (FCS lab, hover hold;
 attitude change relative to the same run without the fault)
@@ -65,7 +68,7 @@ error maximum 0.59 m.
 | | Value |
 |---|---|
 | Requirements | 12 system, 20 high-level, 43 low-level |
-| Tests | 75 requirements-based tests (45 C unit tests with 238 checks, 30 Python SIL / FCS-lab tests), 55 normal-range and 20 robustness |
+| Tests | 77 requirements-based tests (47 C unit tests with 248 checks, 30 Python SIL / FCS-lab tests), 55 normal-range and 22 robustness |
 | Structural coverage (clang 18, requirements-based tests only) | MC/DC 45/45 conditions, statements 745/745, branches 328/328 |
 | Traceability | SYS -> HLR -> LLR -> code -> test, generated; 0 untraced items (CI gate) |
 | SysML v2 model | parsed and resolved by the OMG SysML v2 Pilot Implementation 0.64.0 with 0 errors |
@@ -133,7 +136,7 @@ for coverage clang 18 and llvm 18; for SysML validation Java 21 and the
 Jupyter kernel zip.
 
 ```
-make lib test                        # build libfcs.so, run 45 C unit tests
+make lib test                        # build libfcs.so, run 47 C unit tests
 make coverage                        # MC/DC, statement and branch coverage -> results/coverage.json
 python3 scripts/run_all.py           # design, analyses, sweeps, FCS-lab maneuvers, plots, GIF (~4 min)
 python3 scripts/trace_matrix.py --check
@@ -199,10 +202,10 @@ downloaded at CI time, not redistributed. Code: MIT licence.
 ## Scope and limitations
 
 * Everything runs in simulation on a PC. There is no aircraft, no target
-  flight computer, no hardware-in-the-loop and no flight test.
+  flight computer, no in-the-loop rig and no flight test.
 * The lifecycle documents follow the structure of DO-178C objectives as a
-  DO-178C-style process on a simulated system. This is not a certification
-  and no authority was involved. Development, verification and review were
+  DO-178C-style process on a simulated system. It is not an approval
+  finding and no authority was involved. Development, verification and review were
   done by one person, without independence.
 * Vehicle parameters are NASA CR-3144 derivatives for two flight conditions;
   between them the model and the gains are interpolated. The linear

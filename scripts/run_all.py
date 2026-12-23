@@ -194,7 +194,7 @@ def main():
     fc = analysis.filter_cost(gains)
     clp = analysis.closed_loop_poles(gains)
     dump("handling_qualities.json", {"metrics": hq, "filter_cost": fc, "closed_loop_poles": clp,
-                                     "note": "computed on the linear model; not a certification finding"})
+                                     "note": "computed on the linear model; not an approval finding"})
     plot_filter()
 
     print("[5/7] sweep identification")
@@ -304,12 +304,15 @@ def main():
         "roll_gm_hover": next(x["gm_db"] for x in rows if x["case"] == "hover" and x["mode"] == "ACAH" and x["channel"] == "lateral"),
         "roll_bw_hover": hq["hover_roll"]["wBW"], "roll_taup_hover": hq["hover_roll"]["tau_p"],
         "pitch_bw_hover": hq["hover_pitch"]["wBW"], "pitch_taup_hover": hq["hover_pitch"]["tau_p"],
+        "roll_bw_phase_hover": hq["hover_roll"]["wBW_phase"], "pitch_bw_phase_hover": hq["hover_pitch"]["wBW_phase"],
+        "roll_bw_phase_fwd60": hq["fwd60_roll"]["wBW_phase"], "pitch_bw_phase_fwd60": hq["fwd60_pitch"]["wBW_phase"],
         "roll_bw_fwd60": hq["fwd60_roll"]["wBW"], "roll_taup_fwd60": hq["fwd60_roll"]["tau_p"],
         "pitch_bw_fwd60": hq["fwd60_pitch"]["wBW"], "pitch_taup_fwd60": hq["fwd60_pitch"]["tau_p"],
         "roll_drb_hover": hq["hover_roll"]["DRB"], "roll_drp_hover": hq["hover_roll"]["DRP_db"],
         "notch_phase_cost_roll_deg": fc["hover_lateral"]["filter_phase_at_wc_deg"],
         "notch_pm_cost_roll_deg": fc["hover_lateral"]["pm_without_filters_deg"] - fc["hover_lateral"]["pm_with_filters_deg"],
-        "notch_attenuation_db": fc["attenuation_at_2rev_db"],
+        "filter_attenuation_2rev_db": fc["filter_attenuation_2rev_db"],
+        "notch_only_attenuation_2rev_db": fc["notch_only_attenuation_2rev_db"],
         "id_roll_wc": sid["roll"]["broken_loop"]["identified"]["wc"],
         "id_roll_pm": sid["roll"]["broken_loop"]["identified"]["pm_deg"],
         "id_roll_mag_err_db": sid["roll"]["broken_loop"]["fit"]["rms_mag_err_db"],

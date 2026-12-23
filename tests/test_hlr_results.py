@@ -41,7 +41,7 @@ def test_bandwidth_phase_delay(res):
 # @verifies HLR-014, HLR-018 @kind normal
 def test_filter_attenuation_and_phase_cost(res):
     fc = res["handling_qualities"]["filter_cost"]
-    assert fc["attenuation_at_2rev_db"] <= -15.0
+    assert fc["filter_attenuation_2rev_db"] >= 15.0
     for k, v in fc.items():
         if isinstance(v, dict):
             assert v["pm_with_filters_deg"] >= 45.0, k

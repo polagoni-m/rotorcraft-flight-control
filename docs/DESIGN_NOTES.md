@@ -96,16 +96,20 @@ grid that keep PM ≥ 50 deg and GM ≥ 8 dB at both flight conditions.
 Notch: Tustin with prewarp at w0 = 2π·10.8, (s² + 2·0.05 w0 s + w0²)/(s² +
 2·0.5 w0 s + w0²); low-pass: first order at 20 Hz.  Cost at the roll
 crossover (3.33 rad/s): -4.1 deg phase, which is the 4.1 deg PM difference
-with and without filters; attenuation of the 2/rev vibration -21.1 dB.
+with and without filters; the notch plus low-pass attenuate the 2/rev
+vibration by 21.1 dB (notch alone 20.0 dB).
 
 ## 6. Analyses
 
 * Margins: L(jw) = -u_fcs/e at the actuator input with every other loop
   closed.  PM = minimum over all gain crossovers; GM measured above the
   highest crossover.  Table: `results/margins.json`.
-* Bandwidth / phase delay, in the manner of ADS-33E-PRF for attitude
-  command: ω_BW = min(ω at phase -135 deg, ω where gain is 6 dB above the gain
-  at ω180); τp = -(φ(2ω180) + 180)/(57.3 · 2ω180).
+* Bandwidth / phase delay, in the manner of ADS-33E-PRF: phase bandwidth
+  ω_BW,phase = ω at phase -135 deg (the ADS-33E definition for
+  attitude-command types; roll at hover 4.74 rad/s); gain bandwidth
+  ω_BW,gain = ω where the gain is 6 dB above the gain at ω180.  The headline
+  "conservative" bandwidth is min(ω_BW,phase, ω_BW,gain) (roll at hover
+  4.23 rad/s); both are reported.  τp = -(φ(2ω180) + 180)/(57.3 · 2ω180).
 * Disturbance rejection: sensitivity from an output attitude disturbance;
   DRB = frequency where |S| = -3 dB, DRP = peak of |S|.
 * SAS loops: at hover the bare airframe has unstable oscillatory modes

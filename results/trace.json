@@ -3,11 +3,11 @@
     "sys": 12,
     "hlr": 20,
     "llr": 43,
-    "tests_total": 75,
-    "tests_c_unit": 45,
+    "tests_total": 77,
+    "tests_c_unit": 47,
     "tests_python": 30,
     "tests_normal": 55,
-    "tests_robustness": 20,
+    "tests_robustness": 22,
     "llr_with_code": 43,
     "reqs_with_tests": 63,
     "sysml_requirements": 12,
@@ -511,7 +511,8 @@
       ],
       "tests": [
         "T-VOT-05",
-        "T-VOT-06"
+        "T-VOT-06",
+        "T-VOT-13"
       ]
     },
     "LLR-007": {
@@ -537,7 +538,8 @@
         "fcs_voter.c:fcs_vote_group"
       ],
       "tests": [
-        "T-VOT-11"
+        "T-VOT-11",
+        "T-VOT-14"
       ]
     },
     "LLR-009": {
@@ -1455,6 +1457,26 @@
         "LLR-009"
       ],
       "kind": "normal"
+    },
+    {
+      "id": "T-VOT-13",
+      "title": "triplex miscompare at the threshold",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_triplex_threshold_boundary",
+      "verifies": [
+        "LLR-006"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "T-VOT-14",
+      "title": "duplex miscompare at the threshold",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_duplex_threshold_boundary",
+      "verifies": [
+        "LLR-008"
+      ],
+      "kind": "robustness"
     },
     {
       "id": "test_hlr_results::test_stability_margins",

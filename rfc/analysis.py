@@ -1,7 +1,7 @@
 """Linear analyses on the analytic closed-loop model (rfc.loops).
 
 All numbers here are computed on the model; they are design-analysis
-results, not certification findings.
+results, not approval findings.
 """
 from __future__ import annotations
 
@@ -132,8 +132,12 @@ def filter_cost(gains: dict) -> dict:
                 "pm_with_filters_deg": with_f["pm_deg"], "pm_without_filters_deg": no_f["pm_deg"],
                 "gm_with_filters_db": with_f["gm_db"], "gm_without_filters_db": no_f["gm_db"],
             }
-    ph2, mag2 = filt_phase(2 * np.pi * P.VIB_FREQ_HZ)
-    out["attenuation_at_2rev_db"] = mag2
+    w2rev = 2 * np.pi * P.VIB_FREQ_HZ
+    _, mag2 = filt_phase(w2rev)
+    notch_only = float(20 * np.log10(abs(np.polyval(nn, 1j * w2rev) / np.polyval(nd, 1j * w2rev))))
+    # attenuation reported as a positive number of dB
+    out["filter_attenuation_2rev_db"] = -mag2          # notch + 20 Hz low-pass
+    out["notch_only_attenuation_2rev_db"] = -notch_only
     out["vib_freq_hz"] = P.VIB_FREQ_HZ
     return out
 
@@ -144,7 +148,12 @@ def bandwidth_phase_delay(w: np.ndarray, H: np.ndarray) -> dict:
 
     w180: phase = -180 deg; wBW_phase: phase = -135 deg; wBW_gain: gain is
     6 dB above the gain at w180; tau_p = -(phase(2 w180) + 180) / (57.3 * 2 w180).
-    Reported bandwidth is the lesser of the gain and phase bandwidths."""
+
+    Note: for attitude-command response types ADS-33E-PRF defines the
+    bandwidth as the phase bandwidth (wBW_phase).  `wBW` reported here is the
+    lesser of the gain and phase bandwidths, a conservative choice (it is the
+    rule ADS-33E applies to rate-response types); both values are returned
+    and reported."""
     ph = unwrap_deg(H)
     ph = ph - 360.0 * np.round(ph[0] / 360.0)
     mag = 20 * np.log10(np.abs(H))

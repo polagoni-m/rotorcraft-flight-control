@@ -62,7 +62,8 @@
       "gm_with_filters_db": 10.974678742912706,
       "gm_without_filters_db": 12.456500645054463
     },
-    "attenuation_at_2rev_db": -21.111280363451243,
+    "filter_attenuation_2rev_db": 21.111280363451243,
+    "notch_only_attenuation_2rev_db": 19.999999999999996,
     "vib_freq_hz": 10.8
   },
   "closed_loop_poles": {
@@ -97,5 +98,5 @@
       "n_states": 61
     }
   },
-  "note": "computed on the linear model; not a certification finding"
+  "note": "computed on the linear model; not an approval finding"
 }
