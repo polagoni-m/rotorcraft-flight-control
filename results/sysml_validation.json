@@ -1,0 +1,12 @@
+{
+  "tool": "OMG SysML v2 Pilot Implementation (jupyter-sysml-kernel-0.64.0-all.jar)",
+  "model": "model/rotorcraft_fcs.sysml",
+  "parsed_and_resolved": true,
+  "errors": [],
+  "warnings": [],
+  "sys_requirements_in_model": 12,
+  "sys_requirements_missing": [],
+  "unknown_ids": [],
+  "verification_cases": 12,
+  "seconds": 7.9
+}

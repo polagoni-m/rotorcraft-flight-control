@@ -1,0 +1,64 @@
+{
+  "hover": {
+    "case": "Case 122, 1 kt level flight at sea level, 3629 kg, mid cg",
+    "computed_real_roots": [
+      -0.0,
+      0.467,
+      0.944
+    ],
+    "computed_quadratics_zeta_omega": [
+      [
+        -0.3705,
+        0.4611
+      ],
+      [
+        -0.1523,
+        0.5514
+      ],
+      [
+        0.7958,
+        0.6306
+      ]
+    ],
+    "published": "(0) (.467) (.944) [-.371;.462] [-.152;.551] [.796;.631] <.0114>",
+    "max_pole_error": 0.0008848514454069829,
+    "max_abs_diff_vs_textbook_A": 7.566797605162989e-10
+  },
+  "fwd60": {
+    "case": "Case 126, 60 kt level flight at sea level, 3629 kg, mid cg",
+    "computed_real_roots": [
+      -0.0,
+      0.0624,
+      1.4667
+    ],
+    "computed_quadratics_zeta_omega": [
+      [
+        -0.0059,
+        0.2837
+      ],
+      [
+        0.645,
+        0.9149
+      ],
+      [
+        0.3306,
+        1.8926
+      ]
+    ],
+    "published": "(0) (.0626) (1.47) [-.00588;.283] [.644;.916] [.331;1.89] <.0222>",
+    "max_pole_error": 0.0033284533050130793,
+    "max_abs_diff_vs_textbook_A": 7.586502762807479e-10
+  },
+  "hover_trim_check": {
+    "thrust_coefficient_CT": 0.002797886558042815,
+    "solidity": 0.04635496429944274,
+    "inflow_ratio": 0.04301281770014388,
+    "induced_velocity_mps": 9.289337935459118,
+    "theta_075_est_deg": 7.317884381454685,
+    "theta_root_est_deg": 15.492884381454687,
+    "theta_root_published_deg": 14.51,
+    "collective_diff_deg": 0.9828843814546868,
+    "hover_power_est_kW": 563.2303445743078,
+    "assumptions": "uniform inflow, a=5.73/rad, kappa=1.15, Cd0=0.010, no tip loss or fuselage download"
+  }
+}

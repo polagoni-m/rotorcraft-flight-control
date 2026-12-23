@@ -1,0 +1,1773 @@
+{
+  "counts": {
+    "sys": 12,
+    "hlr": 20,
+    "llr": 43,
+    "tests_total": 75,
+    "tests_c_unit": 45,
+    "tests_python": 30,
+    "tests_normal": 55,
+    "tests_robustness": 20,
+    "llr_with_code": 43,
+    "reqs_with_tests": 63,
+    "sysml_requirements": 12,
+    "sysml_verification_cases": 12,
+    "untraced": 0
+  },
+  "sys": {
+    "SYS-001": {
+      "title": "Stability augmentation",
+      "parents": [],
+      "children": [
+        "HLR-007"
+      ]
+    },
+    "SYS-002": {
+      "title": "Attitude command / attitude hold",
+      "parents": [],
+      "children": [
+        "HLR-002",
+        "HLR-008",
+        "HLR-009",
+        "HLR-013",
+        "HLR-014"
+      ]
+    },
+    "SYS-003": {
+      "title": "Hover hold",
+      "parents": [],
+      "children": [
+        "HLR-002",
+        "HLR-004",
+        "HLR-010",
+        "HLR-011"
+      ]
+    },
+    "SYS-004": {
+      "title": "Velocity hold",
+      "parents": [],
+      "children": [
+        "HLR-002",
+        "HLR-010",
+        "HLR-012"
+      ]
+    },
+    "SYS-005": {
+      "title": "Stability margins",
+      "parents": [],
+      "children": [
+        "HLR-014",
+        "HLR-018"
+      ]
+    },
+    "SYS-006": {
+      "title": "Handling-qualities targets (project target)",
+      "parents": [],
+      "children": [
+        "HLR-019"
+      ]
+    },
+    "SYS-007": {
+      "title": "Single sensor failure tolerance",
+      "parents": [],
+      "children": [
+        "HLR-005",
+        "HLR-006",
+        "HLR-020"
+      ]
+    },
+    "SYS-008": {
+      "title": "Second failure handling",
+      "parents": [],
+      "children": [
+        "HLR-003",
+        "HLR-006",
+        "HLR-020"
+      ]
+    },
+    "SYS-009": {
+      "title": "Pilot priority",
+      "parents": [],
+      "children": [
+        "HLR-001",
+        "HLR-004"
+      ]
+    },
+    "SYS-010": {
+      "title": "Mode transitions",
+      "parents": [],
+      "children": [
+        "HLR-002",
+        "HLR-016"
+      ]
+    },
+    "SYS-011": {
+      "title": "Gust disturbance in hover",
+      "parents": [],
+      "children": [
+        "HLR-011"
+      ]
+    },
+    "SYS-012": {
+      "title": "Deterministic software",
+      "parents": [],
+      "children": [
+        "HLR-001",
+        "HLR-015",
+        "HLR-017"
+      ]
+    }
+  },
+  "hlr": {
+    "HLR-001": {
+      "title": "Engage and disengage logic",
+      "parents": [
+        "SYS-009",
+        "SYS-012"
+      ],
+      "children": [
+        "LLR-013",
+        "LLR-014",
+        "LLR-015",
+        "LLR-016",
+        "LLR-018",
+        "LLR-019"
+      ],
+      "tests": [
+        "test_hlr_system::test_engage_disengage_cycle",
+        "test_hlr_system::test_bit_failure_blocks_engagement",
+        "test_hlr_system::test_pilot_disengage_same_frame"
+      ]
+    },
+    "HLR-002": {
+      "title": "Mode selection",
+      "parents": [
+        "SYS-002",
+        "SYS-003",
+        "SYS-004",
+        "SYS-010"
+      ],
+      "children": [
+        "LLR-020",
+        "LLR-021",
+        "LLR-022"
+      ],
+      "tests": [
+        "test_hlr_system::test_mode_selection_by_request_edge",
+        "test_hlr_system::test_unavailable_mode_is_refused"
+      ]
+    },
+    "HLR-003": {
+      "title": "Automatic downmode",
+      "parents": [
+        "SYS-008"
+      ],
+      "children": [
+        "LLR-005",
+        "LLR-008",
+        "LLR-017",
+        "LLR-020",
+        "LLR-023"
+      ],
+      "tests": [
+        "test_hlr_results::test_second_failure_and_duplex",
+        "test_hlr_results::test_nav_loss_downmode",
+        "test_hlr_system::test_downmode_chain"
+      ]
+    },
+    "HLR-004": {
+      "title": "Pilot override",
+      "parents": [
+        "SYS-009",
+        "SYS-003"
+      ],
+      "children": [
+        "LLR-016",
+        "LLR-019",
+        "LLR-025",
+        "LLR-026",
+        "LLR-027",
+        "LLR-028"
+      ],
+      "tests": [
+        "test_hlr_results::test_trc_sidestep_and_capture",
+        "test_hlr_results::test_altitude_hold_and_climb",
+        "test_hlr_system::test_pilot_override_of_heading_hold",
+        "test_hlr_system::test_pilot_disengage_same_frame"
+      ]
+    },
+    "HLR-005": {
+      "title": "Triplex sensor voting",
+      "parents": [
+        "SYS-007"
+      ],
+      "children": [
+        "LLR-001",
+        "LLR-002",
+        "LLR-003",
+        "LLR-004",
+        "LLR-005",
+        "LLR-009"
+      ],
+      "tests": [
+        "test_hlr_results::test_single_failure_transients",
+        "test_hlr_system::test_lane_hardover_is_voted_out_and_isolated",
+        "test_hlr_system::test_non_finite_lane_and_heading_wrap"
+      ]
+    },
+    "HLR-006": {
+      "title": "Fault detection and isolation",
+      "parents": [
+        "SYS-007",
+        "SYS-008"
+      ],
+      "children": [
+        "LLR-001",
+        "LLR-006",
+        "LLR-007",
+        "LLR-008"
+      ],
+      "tests": [
+        "test_hlr_results::test_single_failure_transients",
+        "test_hlr_results::test_second_failure_and_duplex",
+        "test_hlr_system::test_lane_hardover_is_voted_out_and_isolated",
+        "test_hlr_system::test_non_finite_lane_and_heading_wrap"
+      ]
+    },
+    "HLR-007": {
+      "title": "SAS law",
+      "parents": [
+        "SYS-001"
+      ],
+      "children": [
+        "LLR-033"
+      ],
+      "tests": [
+        "test_hlr_system::test_sas_adds_rate_damping"
+      ]
+    },
+    "HLR-008": {
+      "title": "ACAH law",
+      "parents": [
+        "SYS-002"
+      ],
+      "children": [
+        "LLR-024",
+        "LLR-034"
+      ],
+      "tests": [
+        "test_hlr_results::test_acah_doublet_response",
+        "test_hlr_system::test_acah_attitude_command_and_hold"
+      ]
+    },
+    "HLR-009": {
+      "title": "Heading hold and yaw rate command",
+      "parents": [
+        "SYS-002"
+      ],
+      "children": [
+        "LLR-025",
+        "LLR-034",
+        "LLR-039"
+      ],
+      "tests": [
+        "test_hlr_results::test_heading_turn_and_hold",
+        "test_hlr_system::test_pilot_override_of_heading_hold"
+      ]
+    },
+    "HLR-010": {
+      "title": "Altitude hold",
+      "parents": [
+        "SYS-003",
+        "SYS-004"
+      ],
+      "children": [
+        "LLR-026",
+        "LLR-036"
+      ],
+      "tests": [
+        "test_hlr_results::test_altitude_hold_and_climb"
+      ]
+    },
+    "HLR-011": {
+      "title": "Hover hold and translational rate command",
+      "parents": [
+        "SYS-003",
+        "SYS-011"
+      ],
+      "children": [
+        "LLR-027",
+        "LLR-037"
+      ],
+      "tests": [
+        "test_hlr_results::test_trc_sidestep_and_capture",
+        "test_hlr_results::test_hover_hold_in_gusts"
+      ]
+    },
+    "HLR-012": {
+      "title": "Velocity hold",
+      "parents": [
+        "SYS-004"
+      ],
+      "children": [
+        "LLR-028",
+        "LLR-038"
+      ],
+      "tests": [
+        "test_hlr_results::test_velocity_hold_60kt"
+      ]
+    },
+    "HLR-013": {
+      "title": "Gain scheduling",
+      "parents": [
+        "SYS-002"
+      ],
+      "children": [
+        "LLR-030",
+        "LLR-031"
+      ],
+      "tests": [
+        "test_hlr_results::test_scheduled_gains_at_both_conditions",
+        "test_hlr_system::test_gain_schedule_follows_airspeed"
+      ]
+    },
+    "HLR-014": {
+      "title": "Sensor filtering",
+      "parents": [
+        "SYS-005",
+        "SYS-002"
+      ],
+      "children": [
+        "LLR-010",
+        "LLR-011",
+        "LLR-012",
+        "LLR-032"
+      ],
+      "tests": [
+        "test_hlr_results::test_filter_attenuation_and_phase_cost",
+        "test_hlr_system::test_rotor_vibration_attenuated_on_gyros"
+      ]
+    },
+    "HLR-015": {
+      "title": "Command limiting and anti-windup",
+      "parents": [
+        "SYS-012"
+      ],
+      "children": [
+        "LLR-035",
+        "LLR-040"
+      ],
+      "tests": [
+        "test_hlr_system::test_commands_bounded_and_integrators_do_not_wind_up"
+      ]
+    },
+    "HLR-016": {
+      "title": "Transient-free transitions",
+      "parents": [
+        "SYS-010"
+      ],
+      "children": [
+        "LLR-024",
+        "LLR-029",
+        "LLR-041"
+      ],
+      "tests": [
+        "test_hlr_results::test_mode_transition_transients",
+        "test_hlr_system::test_pilot_disengage_same_frame"
+      ]
+    },
+    "HLR-017": {
+      "title": "Fixed-step execution and robustness",
+      "parents": [
+        "SYS-012"
+      ],
+      "children": [
+        "LLR-042",
+        "LLR-043"
+      ],
+      "tests": [
+        "test_hlr_system::test_deterministic_and_bounded",
+        "test_hlr_system::test_no_dynamic_memory_or_recursion_in_sources"
+      ]
+    },
+    "HLR-018": {
+      "title": "Stability margins",
+      "parents": [
+        "SYS-005"
+      ],
+      "children": [
+        "LLR-034"
+      ],
+      "tests": [
+        "test_hlr_results::test_stability_margins",
+        "test_hlr_results::test_filter_attenuation_and_phase_cost"
+      ]
+    },
+    "HLR-019": {
+      "title": "Attitude bandwidth and phase delay",
+      "parents": [
+        "SYS-006"
+      ],
+      "children": [
+        "LLR-034"
+      ],
+      "tests": [
+        "test_hlr_results::test_bandwidth_phase_delay"
+      ]
+    },
+    "HLR-020": {
+      "title": "Failure transients",
+      "parents": [
+        "SYS-007",
+        "SYS-008"
+      ],
+      "children": [
+        "LLR-006"
+      ],
+      "tests": [
+        "test_hlr_results::test_single_failure_transients",
+        "test_hlr_results::test_second_failure_and_duplex"
+      ]
+    }
+  },
+  "llr": {
+    "LLR-001": {
+      "title": "Lane usability",
+      "parents": [
+        "HLR-005",
+        "HLR-006"
+      ],
+      "code": [
+        "fcs_voter.c:fcs_is_finite",
+        "fcs_voter.c:fcs_vote_group"
+      ],
+      "tests": [
+        "T-VOT-02",
+        "T-VOT-04",
+        "T-VOT-09",
+        "T-VOT-10"
+      ]
+    },
+    "LLR-002": {
+      "title": "Three-lane vote",
+      "parents": [
+        "HLR-005"
+      ],
+      "code": [
+        "fcs_voter.c:fcs_mid3",
+        "fcs_voter.c:fcs_vote_group"
+      ],
+      "tests": [
+        "T-VOT-01",
+        "T-VOT-04",
+        "T-VOT-05"
+      ]
+    },
+    "LLR-003": {
+      "title": "Two-lane vote",
+      "parents": [
+        "HLR-005"
+      ],
+      "code": [
+        "fcs_voter.c:fcs_vote_group"
+      ],
+      "tests": [
+        "T-VOT-07"
+      ]
+    },
+    "LLR-004": {
+      "title": "One-lane vote",
+      "parents": [
+        "HLR-005"
+      ],
+      "code": [
+        "fcs_voter.c:fcs_vote_group"
+      ],
+      "tests": [
+        "T-VOT-07"
+      ]
+    },
+    "LLR-005": {
+      "title": "No usable lane",
+      "parents": [
+        "HLR-005",
+        "HLR-003"
+      ],
+      "code": [
+        "fcs_voter.c:fcs_vote_group"
+      ],
+      "tests": [
+        "T-VOT-08"
+      ]
+    },
+    "LLR-006": {
+      "title": "Miscompare isolation",
+      "parents": [
+        "HLR-006",
+        "HLR-020"
+      ],
+      "code": [
+        "fcs_voter.c:fcs_vote_group"
+      ],
+      "tests": [
+        "T-VOT-05",
+        "T-VOT-06"
+      ]
+    },
+    "LLR-007": {
+      "title": "Invalid-lane isolation",
+      "parents": [
+        "HLR-006"
+      ],
+      "code": [
+        "fcs_voter.c:fcs_vote_group"
+      ],
+      "tests": [
+        "T-VOT-09",
+        "T-VOT-10"
+      ]
+    },
+    "LLR-008": {
+      "title": "Duplex miscompare",
+      "parents": [
+        "HLR-006",
+        "HLR-003"
+      ],
+      "code": [
+        "fcs_voter.c:fcs_vote_group"
+      ],
+      "tests": [
+        "T-VOT-11"
+      ]
+    },
+    "LLR-009": {
+      "title": "Angle voting",
+      "parents": [
+        "HLR-005"
+      ],
+      "code": [
+        "fcs_voter.c:fcs_wrap_pi",
+        "fcs_voter.c:fcs_vote_group"
+      ],
+      "tests": [
+        "T-VOT-03",
+        "T-VOT-12"
+      ]
+    },
+    "LLR-010": {
+      "title": "Notch filter",
+      "parents": [
+        "HLR-014"
+      ],
+      "code": [
+        "fcs_filters.c:fcs_notch_init",
+        "fcs_filters.c:fcs_biquad_step"
+      ],
+      "tests": [
+        "T-FIL-01"
+      ]
+    },
+    "LLR-011": {
+      "title": "Low-pass filter",
+      "parents": [
+        "HLR-014"
+      ],
+      "code": [
+        "fcs_filters.c:fcs_lpf1_init",
+        "fcs_filters.c:fcs_biquad_step"
+      ],
+      "tests": [
+        "T-FIL-02"
+      ]
+    },
+    "LLR-012": {
+      "title": "Filter reset",
+      "parents": [
+        "HLR-014"
+      ],
+      "code": [
+        "fcs_filters.c:fcs_biquad_reset"
+      ],
+      "tests": [
+        "T-FIL-03"
+      ]
+    },
+    "LLR-013": {
+      "title": "Power-up",
+      "parents": [
+        "HLR-001"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_engage_logic"
+      ],
+      "tests": [
+        "T-ENG-01"
+      ]
+    },
+    "LLR-014": {
+      "title": "Built-in test",
+      "parents": [
+        "HLR-001"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_engage_logic"
+      ],
+      "tests": [
+        "T-ENG-01",
+        "T-ENG-02"
+      ]
+    },
+    "LLR-015": {
+      "title": "Engagement",
+      "parents": [
+        "HLR-001"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_engage_logic"
+      ],
+      "tests": [
+        "T-ENG-03"
+      ]
+    },
+    "LLR-016": {
+      "title": "Pilot disengage",
+      "parents": [
+        "HLR-001",
+        "HLR-004"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_engage_logic"
+      ],
+      "tests": [
+        "T-ENG-05"
+      ]
+    },
+    "LLR-017": {
+      "title": "Automatic disengage",
+      "parents": [
+        "HLR-003"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_engage_logic",
+        "fcs_modes.c:fcs_mode_logic"
+      ],
+      "tests": [
+        "T-ENG-07"
+      ]
+    },
+    "LLR-018": {
+      "title": "Reset",
+      "parents": [
+        "HLR-001"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_engage_logic"
+      ],
+      "tests": [
+        "T-ENG-06"
+      ]
+    },
+    "LLR-019": {
+      "title": "Direct mode output",
+      "parents": [
+        "HLR-001",
+        "HLR-004"
+      ],
+      "code": [
+        "fcs.c:fcs_step"
+      ],
+      "tests": [
+        "T-LAW-14",
+        "T-ENG-05"
+      ]
+    },
+    "LLR-020": {
+      "title": "Mode availability",
+      "parents": [
+        "HLR-002",
+        "HLR-003"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_mode_allowed"
+      ],
+      "tests": [
+        "T-MOD-01"
+      ]
+    },
+    "LLR-021": {
+      "title": "Mode at engagement",
+      "parents": [
+        "HLR-002"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_engage_logic"
+      ],
+      "tests": [
+        "T-ENG-03",
+        "T-ENG-04"
+      ]
+    },
+    "LLR-022": {
+      "title": "Pilot mode change",
+      "parents": [
+        "HLR-002"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_mode_logic"
+      ],
+      "tests": [
+        "T-MOD-02"
+      ]
+    },
+    "LLR-023": {
+      "title": "Downmode",
+      "parents": [
+        "HLR-003"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_mode_logic"
+      ],
+      "tests": [
+        "T-ENG-07",
+        "T-MOD-03"
+      ]
+    },
+    "LLR-024": {
+      "title": "Reference capture",
+      "parents": [
+        "HLR-016",
+        "HLR-008"
+      ],
+      "code": [
+        "fcs.c:fcs_step",
+        "fcs_law.c:fcs_law_capture"
+      ],
+      "tests": [
+        "T-MOD-04"
+      ]
+    },
+    "LLR-025": {
+      "title": "Yaw axis",
+      "parents": [
+        "HLR-009",
+        "HLR-004"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_axis_logic"
+      ],
+      "tests": [
+        "T-AX-01"
+      ]
+    },
+    "LLR-026": {
+      "title": "Heave axis",
+      "parents": [
+        "HLR-010",
+        "HLR-004"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_axis_logic"
+      ],
+      "tests": [
+        "T-AX-02"
+      ]
+    },
+    "LLR-027": {
+      "title": "Hover translational axes",
+      "parents": [
+        "HLR-011",
+        "HLR-004"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_axis_logic"
+      ],
+      "tests": [
+        "T-AX-03",
+        "T-AX-05"
+      ]
+    },
+    "LLR-028": {
+      "title": "Velocity-hold axes",
+      "parents": [
+        "HLR-012",
+        "HLR-004"
+      ],
+      "code": [
+        "fcs_modes.c:fcs_axis_logic"
+      ],
+      "tests": [
+        "T-AX-04"
+      ]
+    },
+    "LLR-029": {
+      "title": "Axis reset",
+      "parents": [
+        "HLR-016"
+      ],
+      "code": [
+        "fcs.c:fcs_step"
+      ],
+      "tests": [
+        "T-MOD-04",
+        "T-AX-05"
+      ]
+    },
+    "LLR-030": {
+      "title": "Schedule fraction",
+      "parents": [
+        "HLR-013"
+      ],
+      "code": [
+        "fcs_law.c:fcs_sched_fraction"
+      ],
+      "tests": [
+        "T-LAW-01"
+      ]
+    },
+    "LLR-031": {
+      "title": "Gain interpolation",
+      "parents": [
+        "HLR-013"
+      ],
+      "code": [
+        "fcs_law.c:fcs_lerp"
+      ],
+      "tests": [
+        "T-LAW-02"
+      ]
+    },
+    "LLR-032": {
+      "title": "Gyro filtering",
+      "parents": [
+        "HLR-014"
+      ],
+      "code": [
+        "fcs.c:fcs_step",
+        "fcs_law.c:fcs_law_step"
+      ],
+      "tests": [
+        "T-LAW-03"
+      ]
+    },
+    "LLR-033": {
+      "title": "SAS law",
+      "parents": [
+        "HLR-007"
+      ],
+      "code": [
+        "fcs_law.c:fcs_law_step"
+      ],
+      "tests": [
+        "T-LAW-03"
+      ]
+    },
+    "LLR-034": {
+      "title": "Attitude axis law",
+      "parents": [
+        "HLR-008",
+        "HLR-009",
+        "HLR-018",
+        "HLR-019"
+      ],
+      "code": [
+        "fcs_law.c:attitude_axis",
+        "fcs_law.c:fcs_law_step"
+      ],
+      "tests": [
+        "T-LAW-04",
+        "T-LAW-05"
+      ]
+    },
+    "LLR-035": {
+      "title": "Anti-windup",
+      "parents": [
+        "HLR-015"
+      ],
+      "code": [
+        "fcs_law.c:integrate"
+      ],
+      "tests": [
+        "T-LAW-06"
+      ]
+    },
+    "LLR-036": {
+      "title": "Altitude-hold law",
+      "parents": [
+        "HLR-010"
+      ],
+      "code": [
+        "fcs_law.c:heave_law"
+      ],
+      "tests": [
+        "T-LAW-07"
+      ]
+    },
+    "LLR-037": {
+      "title": "Hover-hold law",
+      "parents": [
+        "HLR-011"
+      ],
+      "code": [
+        "fcs_law.c:outer_loops"
+      ],
+      "tests": [
+        "T-LAW-08"
+      ]
+    },
+    "LLR-038": {
+      "title": "Velocity-hold law",
+      "parents": [
+        "HLR-012"
+      ],
+      "code": [
+        "fcs_law.c:outer_loops"
+      ],
+      "tests": [
+        "T-LAW-09"
+      ]
+    },
+    "LLR-039": {
+      "title": "Heading error wrap",
+      "parents": [
+        "HLR-009"
+      ],
+      "code": [
+        "fcs_law.c:attitude_axis"
+      ],
+      "tests": [
+        "T-LAW-05"
+      ]
+    },
+    "LLR-040": {
+      "title": "Output limits",
+      "parents": [
+        "HLR-015"
+      ],
+      "code": [
+        "fcs_law.c:fcs_limit_outputs"
+      ],
+      "tests": [
+        "T-LAW-10"
+      ]
+    },
+    "LLR-041": {
+      "title": "Transient fader",
+      "parents": [
+        "HLR-016"
+      ],
+      "code": [
+        "fcs.c:fcs_step",
+        "fcs_law.c:fcs_fader_start",
+        "fcs_law.c:fcs_fader_apply"
+      ],
+      "tests": [
+        "T-LAW-11"
+      ]
+    },
+    "LLR-042": {
+      "title": "Executive",
+      "parents": [
+        "HLR-017"
+      ],
+      "code": [
+        "fcs.c:fcs_init",
+        "fcs.c:fcs_step"
+      ],
+      "tests": [
+        "T-LAW-13",
+        "T-LAW-14"
+      ]
+    },
+    "LLR-043": {
+      "title": "Pilot input sanitising",
+      "parents": [
+        "HLR-017"
+      ],
+      "code": [
+        "fcs.c:sanitize_pilot"
+      ],
+      "tests": [
+        "T-LAW-12"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "id": "T-FIL-01",
+      "title": "notch attenuation and passband",
+      "file": "fcs/test/test_filters.c",
+      "function": "t_notch",
+      "verifies": [
+        "LLR-010"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-FIL-02",
+      "title": "low-pass corner",
+      "file": "fcs/test/test_filters.c",
+      "function": "t_lpf",
+      "verifies": [
+        "LLR-011"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-FIL-03",
+      "title": "steady-state reset",
+      "file": "fcs/test/test_filters.c",
+      "function": "t_reset",
+      "verifies": [
+        "LLR-012"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-LAW-01",
+      "title": "gain-schedule fraction",
+      "file": "fcs/test/test_law.c",
+      "function": "t_sched",
+      "verifies": [
+        "LLR-030"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-LAW-02",
+      "title": "gain interpolation",
+      "file": "fcs/test/test_law.c",
+      "function": "t_lerp",
+      "verifies": [
+        "LLR-031"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-LAW-03",
+      "title": "SAS rate damping",
+      "file": "fcs/test/test_law.c",
+      "function": "t_sas",
+      "verifies": [
+        "LLR-033",
+        "LLR-032"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-LAW-04",
+      "title": "ACAH command and hold",
+      "file": "fcs/test/test_law.c",
+      "function": "t_acah_hold",
+      "verifies": [
+        "LLR-034"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-LAW-05",
+      "title": "heading error wrap",
+      "file": "fcs/test/test_law.c",
+      "function": "t_heading_wrap",
+      "verifies": [
+        "LLR-039",
+        "LLR-034"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-LAW-06",
+      "title": "integrator anti-windup",
+      "file": "fcs/test/test_law.c",
+      "function": "t_antiwindup",
+      "verifies": [
+        "LLR-035"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "T-LAW-07",
+      "title": "altitude hold",
+      "file": "fcs/test/test_law.c",
+      "function": "t_alt_hold",
+      "verifies": [
+        "LLR-036"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-LAW-08",
+      "title": "hover position hold",
+      "file": "fcs/test/test_law.c",
+      "function": "t_hover_outer",
+      "verifies": [
+        "LLR-037"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-LAW-09",
+      "title": "velocity hold",
+      "file": "fcs/test/test_law.c",
+      "function": "t_vel_hold",
+      "verifies": [
+        "LLR-038"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-LAW-10",
+      "title": "output limits",
+      "file": "fcs/test/test_law.c",
+      "function": "t_limits",
+      "verifies": [
+        "LLR-040"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "T-LAW-11",
+      "title": "transient fader",
+      "file": "fcs/test/test_law.c",
+      "function": "t_fader",
+      "verifies": [
+        "LLR-041"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-LAW-12",
+      "title": "non-finite pilot input",
+      "file": "fcs/test/test_law.c",
+      "function": "t_pilot_nan",
+      "verifies": [
+        "LLR-043"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "T-LAW-13",
+      "title": "determinism and interface sizes",
+      "file": "fcs/test/test_law.c",
+      "function": "t_determinism",
+      "verifies": [
+        "LLR-042"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-LAW-14",
+      "title": "status outputs",
+      "file": "fcs/test/test_law.c",
+      "function": "t_status_outputs",
+      "verifies": [
+        "LLR-042",
+        "LLR-019"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-ENG-01",
+      "title": "power-up BIT",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_powerup_bit",
+      "verifies": [
+        "LLR-013",
+        "LLR-014"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-ENG-02",
+      "title": "BIT failure conditions",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_bit_fail",
+      "verifies": [
+        "LLR-014"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "T-ENG-03",
+      "title": "engage",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_engage",
+      "verifies": [
+        "LLR-015",
+        "LLR-021"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-ENG-04",
+      "title": "engage fallback mode",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_engage_fallback",
+      "verifies": [
+        "LLR-021"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-ENG-05",
+      "title": "pilot disengage priority",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_pilot_disengage",
+      "verifies": [
+        "LLR-016",
+        "LLR-019"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-ENG-06",
+      "title": "reset",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_reset",
+      "verifies": [
+        "LLR-018"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-ENG-07",
+      "title": "automatic disengage",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_auto_disengage",
+      "verifies": [
+        "LLR-017",
+        "LLR-023"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "T-MOD-01",
+      "title": "mode allowance",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_mode_allowed",
+      "verifies": [
+        "LLR-020"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-MOD-02",
+      "title": "mode selection on request edge",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_mode_select_edge",
+      "verifies": [
+        "LLR-022"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-MOD-03",
+      "title": "automatic downmode",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_downmode",
+      "verifies": [
+        "LLR-023"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-MOD-04",
+      "title": "capture on engagement / mode change",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_capture_on_change",
+      "verifies": [
+        "LLR-024",
+        "LLR-029"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-AX-01",
+      "title": "yaw rate command / heading hold",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_yaw_override",
+      "verifies": [
+        "LLR-025"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-AX-02",
+      "title": "heave override / capture / hold",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_heave_axis",
+      "verifies": [
+        "LLR-026"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-AX-03",
+      "title": "TRC override / capture / hold",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_trc_axis",
+      "verifies": [
+        "LLR-027"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-AX-04",
+      "title": "velocity-hold override",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_vel_axis",
+      "verifies": [
+        "LLR-028"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-AX-05",
+      "title": "corrupted state recovery",
+      "file": "fcs/test/test_modes.c",
+      "function": "t_corrupt_states",
+      "verifies": [
+        "LLR-027",
+        "LLR-029"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "T-VOT-01",
+      "title": "mid-value select",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_mid3",
+      "verifies": [
+        "LLR-002"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-VOT-02",
+      "title": "finite check",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_finite",
+      "verifies": [
+        "LLR-001"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "T-VOT-03",
+      "title": "angle wrap",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_wrap",
+      "verifies": [
+        "LLR-009"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-VOT-04",
+      "title": "triplex nominal",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_triplex_nominal",
+      "verifies": [
+        "LLR-002",
+        "LLR-001"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-VOT-05",
+      "title": "hardover isolation",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_hardover_isolation",
+      "verifies": [
+        "LLR-006",
+        "LLR-002"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-VOT-06",
+      "title": "miscompare not persistent",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_miscompare_not_persistent",
+      "verifies": [
+        "LLR-006"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "T-VOT-07",
+      "title": "duplex and simplex voting",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_duplex_simplex",
+      "verifies": [
+        "LLR-003",
+        "LLR-004"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-VOT-08",
+      "title": "no usable lane",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_no_lanes",
+      "verifies": [
+        "LLR-005"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "T-VOT-09",
+      "title": "invalid flag",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_invalid_flag",
+      "verifies": [
+        "LLR-007",
+        "LLR-001"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "T-VOT-10",
+      "title": "NaN lane",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_nan_lane",
+      "verifies": [
+        "LLR-001",
+        "LLR-007"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "T-VOT-11",
+      "title": "duplex miscompare",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_duplex_miscompare",
+      "verifies": [
+        "LLR-008"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "T-VOT-12",
+      "title": "heading vote across +/-pi",
+      "file": "fcs/test/test_voter.c",
+      "function": "t_heading_wrap_vote",
+      "verifies": [
+        "LLR-009"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_results::test_stability_margins",
+      "title": "test_stability_margins",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_stability_margins",
+      "verifies": [
+        "HLR-018"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_results::test_bandwidth_phase_delay",
+      "title": "test_bandwidth_phase_delay",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_bandwidth_phase_delay",
+      "verifies": [
+        "HLR-019"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_results::test_filter_attenuation_and_phase_cost",
+      "title": "test_filter_attenuation_and_phase_cost",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_filter_attenuation_and_phase_cost",
+      "verifies": [
+        "HLR-014",
+        "HLR-018"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_results::test_single_failure_transients",
+      "title": "test_single_failure_transients",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_single_failure_transients",
+      "verifies": [
+        "HLR-020",
+        "HLR-005",
+        "HLR-006"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "test_hlr_results::test_second_failure_and_duplex",
+      "title": "test_second_failure_and_duplex",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_second_failure_and_duplex",
+      "verifies": [
+        "HLR-020",
+        "HLR-003",
+        "HLR-006"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "test_hlr_results::test_nav_loss_downmode",
+      "title": "test_nav_loss_downmode",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_nav_loss_downmode",
+      "verifies": [
+        "HLR-003"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "test_hlr_results::test_mode_transition_transients",
+      "title": "test_mode_transition_transients",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_mode_transition_transients",
+      "verifies": [
+        "HLR-016"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_results::test_trc_sidestep_and_capture",
+      "title": "test_trc_sidestep_and_capture",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_trc_sidestep_and_capture",
+      "verifies": [
+        "HLR-004",
+        "HLR-011"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_results::test_altitude_hold_and_climb",
+      "title": "test_altitude_hold_and_climb",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_altitude_hold_and_climb",
+      "verifies": [
+        "HLR-010",
+        "HLR-004"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_results::test_heading_turn_and_hold",
+      "title": "test_heading_turn_and_hold",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_heading_turn_and_hold",
+      "verifies": [
+        "HLR-009"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_results::test_velocity_hold_60kt",
+      "title": "test_velocity_hold_60kt",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_velocity_hold_60kt",
+      "verifies": [
+        "HLR-012"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_results::test_hover_hold_in_gusts",
+      "title": "test_hover_hold_in_gusts",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_hover_hold_in_gusts",
+      "verifies": [
+        "HLR-011"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_results::test_acah_doublet_response",
+      "title": "test_acah_doublet_response",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_acah_doublet_response",
+      "verifies": [
+        "HLR-008"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_results::test_scheduled_gains_at_both_conditions",
+      "title": "test_scheduled_gains_at_both_conditions",
+      "file": "tests/test_hlr_results.py",
+      "function": "test_scheduled_gains_at_both_conditions",
+      "verifies": [
+        "HLR-013"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_system::test_engage_disengage_cycle",
+      "title": "test_engage_disengage_cycle",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_engage_disengage_cycle",
+      "verifies": [
+        "HLR-001"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_system::test_bit_failure_blocks_engagement",
+      "title": "test_bit_failure_blocks_engagement",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_bit_failure_blocks_engagement",
+      "verifies": [
+        "HLR-001"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "test_hlr_system::test_mode_selection_by_request_edge",
+      "title": "test_mode_selection_by_request_edge",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_mode_selection_by_request_edge",
+      "verifies": [
+        "HLR-002"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_system::test_unavailable_mode_is_refused",
+      "title": "test_unavailable_mode_is_refused",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_unavailable_mode_is_refused",
+      "verifies": [
+        "HLR-002"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "test_hlr_system::test_downmode_chain",
+      "title": "test_downmode_chain",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_downmode_chain",
+      "verifies": [
+        "HLR-003"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_system::test_pilot_override_of_heading_hold",
+      "title": "test_pilot_override_of_heading_hold",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_pilot_override_of_heading_hold",
+      "verifies": [
+        "HLR-004",
+        "HLR-009"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_system::test_pilot_disengage_same_frame",
+      "title": "test_pilot_disengage_same_frame",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_pilot_disengage_same_frame",
+      "verifies": [
+        "HLR-004",
+        "HLR-001",
+        "HLR-016"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_system::test_lane_hardover_is_voted_out_and_isolated",
+      "title": "test_lane_hardover_is_voted_out_and_isolated",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_lane_hardover_is_voted_out_and_isolated",
+      "verifies": [
+        "HLR-005",
+        "HLR-006"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "test_hlr_system::test_non_finite_lane_and_heading_wrap",
+      "title": "test_non_finite_lane_and_heading_wrap",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_non_finite_lane_and_heading_wrap",
+      "verifies": [
+        "HLR-005",
+        "HLR-006"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "test_hlr_system::test_sas_adds_rate_damping",
+      "title": "test_sas_adds_rate_damping",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_sas_adds_rate_damping",
+      "verifies": [
+        "HLR-007"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_system::test_acah_attitude_command_and_hold",
+      "title": "test_acah_attitude_command_and_hold",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_acah_attitude_command_and_hold",
+      "verifies": [
+        "HLR-008"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_system::test_gain_schedule_follows_airspeed",
+      "title": "test_gain_schedule_follows_airspeed",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_gain_schedule_follows_airspeed",
+      "verifies": [
+        "HLR-013"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_system::test_rotor_vibration_attenuated_on_gyros",
+      "title": "test_rotor_vibration_attenuated_on_gyros",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_rotor_vibration_attenuated_on_gyros",
+      "verifies": [
+        "HLR-014"
+      ],
+      "kind": "normal"
+    },
+    {
+      "id": "test_hlr_system::test_commands_bounded_and_integrators_do_not_wind_up",
+      "title": "test_commands_bounded_and_integrators_do_not_wind_up",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_commands_bounded_and_integrators_do_not_wind_up",
+      "verifies": [
+        "HLR-015"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "test_hlr_system::test_deterministic_and_bounded",
+      "title": "test_deterministic_and_bounded",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_deterministic_and_bounded",
+      "verifies": [
+        "HLR-017"
+      ],
+      "kind": "robustness"
+    },
+    {
+      "id": "test_hlr_system::test_no_dynamic_memory_or_recursion_in_sources",
+      "title": "test_no_dynamic_memory_or_recursion_in_sources",
+      "file": "tests/test_hlr_system.py",
+      "function": "test_no_dynamic_memory_or_recursion_in_sources",
+      "verifies": [
+        "HLR-017"
+      ],
+      "kind": "normal"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,101 @@
+{
+  "metrics": {
+    "hover_roll": {
+      "w180": 6.662030610498028,
+      "wBW_phase": 4.739903965483735,
+      "wBW_gain": 4.228217508027218,
+      "wBW": 4.228217508027218,
+      "tau_p": 0.10715972057807668,
+      "DRB": 2.1366948764941096,
+      "DRP_db": 3.9953421161669023
+    },
+    "hover_pitch": {
+      "w180": 6.3059847511696745,
+      "wBW_phase": 4.25979033223724,
+      "wBW_gain": 4.047291337882812,
+      "wBW": 4.047291337882812,
+      "tau_p": 0.10790120252767232,
+      "DRB": 1.6117592461775685,
+      "DRP_db": 3.668626548666334
+    },
+    "fwd60_roll": {
+      "w180": 6.782626615434105,
+      "wBW_phase": 4.772222825315918,
+      "wBW_gain": 4.169136682515253,
+      "wBW": 4.169136682515253,
+      "tau_p": 0.10726364428715895,
+      "DRB": 2.2414911168540685,
+      "DRP_db": 3.579256004313738
+    },
+    "fwd60_pitch": {
+      "w180": 6.3874203048344835,
+      "wBW_phase": 4.299420463095906,
+      "wBW_gain": 4.079289551538732,
+      "wBW": 4.079289551538732,
+      "tau_p": 0.10783903096922676,
+      "DRB": 1.9139866266122454,
+      "DRP_db": 3.4297655880844373
+    }
+  },
+  "filter_cost": {
+    "hover_lateral": {
+      "wc": 3.3332853818220016,
+      "filter_phase_at_wc_deg": -4.056284854401244,
+      "pm_with_filters_deg": 52.541751583074756,
+      "pm_without_filters_deg": 56.664734302943884,
+      "gm_with_filters_db": 10.913288013215428,
+      "gm_without_filters_db": 12.409883422303597
+    },
+    "hover_longitudinal": {
+      "wc": 2.881425953826253,
+      "filter_phase_at_wc_deg": -3.505651716758766,
+      "pm_with_filters_deg": 50.69116718438988,
+      "pm_without_filters_deg": 53.88049803080787,
+      "gm_with_filters_db": 11.388905621127638,
+      "gm_without_filters_db": 12.918662361955139
+    },
+    "hover_pedal": {
+      "wc": 3.313712451925801,
+      "filter_phase_at_wc_deg": -4.032425783838166,
+      "pm_with_filters_deg": 52.78058352794801,
+      "pm_without_filters_deg": 56.981687302941396,
+      "gm_with_filters_db": 10.974678742912706,
+      "gm_without_filters_db": 12.456500645054463
+    },
+    "attenuation_at_2rev_db": -21.111280363451243,
+    "vib_freq_hz": 10.8
+  },
+  "closed_loop_poles": {
+    "hover_SAS": {
+      "max_real_part": 0.11417769188560131,
+      "max_real_part_excluding_free_integrators": 0.11417769188560131,
+      "n_states": 49
+    },
+    "hover_ACAH": {
+      "max_real_part": 0.007188040625093939,
+      "max_real_part_excluding_free_integrators": 0.007188040625093939,
+      "n_states": 58
+    },
+    "hover_HOVER": {
+      "max_real_part": -0.08161307012913704,
+      "max_real_part_excluding_free_integrators": -0.08161307012913704,
+      "n_states": 61
+    },
+    "fwd60_SAS": {
+      "max_real_part": 0.0,
+      "max_real_part_excluding_free_integrators": -0.004557964587712466,
+      "n_states": 49
+    },
+    "fwd60_ACAH": {
+      "max_real_part": 0.0,
+      "max_real_part_excluding_free_integrators": -0.004343136529693567,
+      "n_states": 58
+    },
+    "fwd60_VEL": {
+      "max_real_part": 0.0,
+      "max_real_part_excluding_free_integrators": -0.09091692098311449,
+      "n_states": 61
+    }
+  },
+  "note": "computed on the linear model; not a certification finding"
+}

@@ -1,0 +1,197 @@
+{
+  "acah_doublet_hover": {
+    "phi_at_end_of_first_pulse_deg": 4.266357370924382,
+    "phi_command_deg": 4.5
+  },
+  "gust_hover_hold": {
+    "pos_err_rms_m": 0.8405408552525946,
+    "pos_err_max_m": 1.8695964310950042,
+    "alt_err_rms_m": 0.18755677475178434,
+    "alt_err_max_m": 0.5852721685991469,
+    "phi_rms_deg": 0.7297289872717047,
+    "theta_rms_deg": 0.37485303998588376,
+    "gust_rms_mps": [
+      1.4726474430286243,
+      2.220591013861906,
+      1.5332486393765172
+    ]
+  },
+  "gust_acah_only": {
+    "pos_err_rms_m": 267.6090370706412,
+    "pos_err_max_m": 527.824438569777,
+    "alt_err_rms_m": 102.52809718926686,
+    "alt_err_max_m": 202.47170968716867,
+    "phi_rms_deg": 0.47989482323005894,
+    "theta_rms_deg": 0.35111691618310575,
+    "gust_rms_mps": [
+      1.471845181046229,
+      2.2171423664738237,
+      1.5332486393765172
+    ]
+  },
+  "single_failures": {
+    "gyro_p_hardover": {
+      "peak_dphi_deg": 0.11470760361386513,
+      "peak_dtheta_deg": 0.010200176528386158,
+      "peak_dpsi_deg": 0.04462328042444005,
+      "peak_dp_deg": 0.17356912033388136,
+      "peak_dq_deg": 0.02977830988037143,
+      "peak_dr_deg": 0.04220970309334131,
+      "peak_dpos_m": 0.23217335744686327,
+      "peak_dalt_m": 0.0009602958740373424,
+      "excluded_after_s": 0.07,
+      "lanes_end": 2,
+      "mode_end": 3,
+      "mode_retained": true
+    },
+    "att_theta_hardover": {
+      "peak_dphi_deg": 0.02625967096396672,
+      "peak_dtheta_deg": 0.019510242625858563,
+      "peak_dpsi_deg": 0.03502510125974367,
+      "peak_dp_deg": 0.053607625925974754,
+      "peak_dq_deg": 0.04032301009505914,
+      "peak_dr_deg": 0.03158606843658817,
+      "peak_dpos_m": 0.10374737674139534,
+      "peak_dalt_m": 0.000618265633388404,
+      "excluded_after_s": 0.07,
+      "lanes_end": 2,
+      "mode_end": 3,
+      "mode_retained": true
+    },
+    "att_phi_drift": {
+      "peak_dphi_deg": 0.08528891347181597,
+      "peak_dtheta_deg": 0.04649593529047213,
+      "peak_dpsi_deg": 0.04270520425359257,
+      "peak_dp_deg": 0.13084686065565768,
+      "peak_dq_deg": 0.04731238079631528,
+      "peak_dr_deg": 0.04985280564564946,
+      "peak_dpos_m": 0.15384889352971656,
+      "peak_dalt_m": 0.001112554429997914,
+      "excluded_after_s": 4.96,
+      "lanes_end": 2,
+      "mode_end": 3,
+      "mode_retained": true
+    },
+    "gyro_q_freeze": {
+      "peak_dphi_deg": 0.1196684217560576,
+      "peak_dtheta_deg": 0.035421084059480225,
+      "peak_dpsi_deg": 0.052434976775890395,
+      "peak_dp_deg": 0.15204547641421112,
+      "peak_dq_deg": 0.05711463445894747,
+      "peak_dr_deg": 0.03508093047744106,
+      "peak_dpos_m": 0.25553096834037875,
+      "peak_dalt_m": 0.001236584622663628,
+      "excluded_after_s": 2.4,
+      "lanes_end": 2,
+      "mode_end": 3,
+      "mode_retained": true
+    },
+    "gyro_r_nan": {
+      "peak_dphi_deg": 0.026130232273951923,
+      "peak_dtheta_deg": 0.019684581815624554,
+      "peak_dpsi_deg": 0.035026613020119286,
+      "peak_dp_deg": 0.05331371342005924,
+      "peak_dq_deg": 0.040174487057192,
+      "peak_dr_deg": 0.031567100667073,
+      "peak_dpos_m": 0.10440969047529589,
+      "peak_dalt_m": 0.00061363762487332,
+      "excluded_after_s": 0.0,
+      "lanes_end": 2,
+      "mode_end": 3,
+      "mode_retained": true
+    },
+    "alt_hardover": {
+      "peak_dphi_deg": 0.03068123673704489,
+      "peak_dtheta_deg": 0.00586841250127841,
+      "peak_dpsi_deg": 0.06448537231486826,
+      "peak_dp_deg": 0.13335864206414433,
+      "peak_dq_deg": 0.018621511196788253,
+      "peak_dr_deg": 0.2569636567336164,
+      "peak_dpos_m": 0.0014921244956775433,
+      "peak_dalt_m": 0.011915421031474693,
+      "excluded_after_s": 0.07,
+      "lanes_end": 2,
+      "mode_end": 3,
+      "mode_retained": true
+    }
+  },
+  "second_failure_downmode": {
+    "peak_dphi_deg": 0.738478611766484,
+    "peak_dtheta_deg": 0.382635128912755,
+    "peak_dpsi_deg": 0.32552608061459315,
+    "peak_dp_deg": 0.7367279296588869,
+    "peak_dq_deg": 0.451262068041834,
+    "peak_dr_deg": 0.47121440980332835,
+    "downmode_after_s": 0.0,
+    "mode_end": 1,
+    "first_isolation_s": 0.07,
+    "peak_dpos_m": 0.5725808651346681,
+    "peak_dalt_m": 0.4509684658449551
+  },
+  "duplex_miscompare": {
+    "peak_dphi_deg": 2.139078780184836,
+    "peak_dtheta_deg": 0.48154084138157105,
+    "peak_dpsi_deg": 1.2069701323340456,
+    "peak_dp_deg": 1.3671347077793101,
+    "peak_dq_deg": 0.4631376246187015,
+    "peak_dr_deg": 2.0405821980217795,
+    "disengage_after_s": 1.18,
+    "auto_disengage": true,
+    "peak_dpos_m": 0.4401738198807533,
+    "peak_dalt_m": 0.028374074974745866
+  },
+  "nav_loss": {
+    "modes_after": [
+      2
+    ],
+    "peak_dphi_deg": 0.6264021135004582,
+    "peak_dtheta_deg": 0.23502991990784594,
+    "peak_dpsi_deg": 1.358643332924549,
+    "peak_dp_deg": 0.8176591801840606,
+    "peak_dq_deg": 0.285201721202583,
+    "peak_dr_deg": 1.1266752382428968,
+    "peak_dpos_m": 0.1485491342436039,
+    "peak_dalt_m": 1.1602870076530962
+  },
+  "mode_transitions": {
+    "engage_SAS": {
+      "peak_dphi_deg": 0.01123118259007701,
+      "peak_dtheta_deg": 0.021322799286338196,
+      "peak_datt_first_0p5s_deg": 0.011810701520994463,
+      "switch_time_s": 1.0,
+      "cmd_step_at_switch_cm": 0.0,
+      "cmd_frame_change_rms_after_cm": 0.021345404713550932
+    },
+    "SAS_to_ACAH": {
+      "peak_dphi_deg": 0.0253695523818833,
+      "peak_dtheta_deg": 0.16645709213438462,
+      "peak_datt_first_0p5s_deg": 0.0825178910113563,
+      "switch_time_s": 5.0,
+      "cmd_step_at_switch_cm": 0.0,
+      "cmd_frame_change_rms_after_cm": 0.0785043751226015
+    },
+    "ACAH_to_HOVER": {
+      "peak_dphi_deg": 0.6113305649913228,
+      "peak_dtheta_deg": 1.5308076583448338,
+      "peak_datt_first_0p5s_deg": 0.08460606870930897,
+      "switch_time_s": 10.0,
+      "cmd_step_at_switch_cm": 2.086162567138672e-07,
+      "cmd_frame_change_rms_after_cm": 0.4065354348919891
+    },
+    "disengage_frame_eng": 4,
+    "disengage_cmd_equals_stick": true,
+    "trc_sidestep_m": 8.45034791683396,
+    "trc_capture_time_s": 2.79,
+    "trc_drift_after_capture_m": 0.3257479676878763,
+    "alt_change_override_m": 3.0291424926781225,
+    "alt_capture_drift_m": 0.039955042290806375,
+    "heading_change_deg": 17.684811605497867,
+    "heading_drift_after_release_deg": 0.5267971814765684,
+    "reset_to_standby": 2
+  },
+  "vel_hold_fwd60": {
+    "speed_err_rms_before_mps": 0.1011766882638799,
+    "speed_change_after_override_mps": -1.0628514898508676,
+    "speed_std_after_mps": 0.12771120687589985
+  }
+}
