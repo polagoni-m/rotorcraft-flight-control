@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    env:
+      SYSML_PILOT_RELEASE: "2026-10"
+      SYSML_PILOT_VERSION: "0.64.0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain (gcc, clang 18 with MC/DC, Java for the SysML pilot)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 llvm-18 openjdk-21-jre-headless
+          clang-18 --version | head -1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python packages
+        run: pip install -r requirements.txt
+
+      - name: Build and unit tests (gcc, -Werror)
+        run: make lib test
+
+      - name: Structural coverage (statement, branch, MC/DC)
+        run: make coverage
+
+      - name: Analyses, sweep identification and FCS-lab maneuvers
+        run: python scripts/run_all.py
+
+      - name: Trace gate (fails on any untraced requirement)
+        run: python scripts/trace_matrix.py --check
+
+      - name: SysML v2 model validation (OMG pilot implementation)
+        run: |
+          curl -sSL -o pilot.zip "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/releases/download/${SYSML_PILOT_RELEASE}/jupyter-sysml-kernel-${SYSML_PILOT_VERSION}.zip"
+          mkdir -p pilot && unzip -q pilot.zip -d pilot
+          python scripts/sysml_validate.py --pilot pilot
+
+      - name: Requirement tests, README numbers, gates
+        run: python -m pytest -q
+
+      - name: Results unchanged by the rebuild
+        run: git diff --stat -- results/*.json docs/trace_matrix.md
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: |
+            results/
+            build/cov/report.txt
